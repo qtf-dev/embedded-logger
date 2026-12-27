@@ -159,7 +159,7 @@ static void test_formatter_core(void)
     ASSERT_STR_EQ(buf, "-100000|4000000000");
 
 #if LOG_CFG_ENABLE_FLOAT
-    ASSERT_EQ(log_snprintf(buf, sizeof(buf), "%.2f|%.3f|%.0f", 3.14159, -0.005, 9.6), 13U);
+    ASSERT_EQ(log_snprintf(buf, sizeof(buf), "%.2f|%.3f|%.0f", 3.14159, -0.005, 9.6), 14U);
     ASSERT_STR_EQ(buf, "3.14|-0.005|10");
 
     /* NaN 与 Inf 安全格式化（位模式构造，避免 UBSan float-divide-by-zero 告警） */
